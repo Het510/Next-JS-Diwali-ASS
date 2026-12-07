@@ -1,14 +1,12 @@
 {
-  "name": "freelanceflow-saas",
+  "name": "freelanceflow-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev frontend",
-    "build": "next build frontend",
-    "start": "next start frontend",
-    "lint": "eslint",
-    "seed": "node backend/scripts/seed.mjs",
-    "test:api": "newman run backend/postman/Freelance-Management-API.postman_collection.json"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",

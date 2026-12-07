@@ -48,35 +48,29 @@ FreelanceFlow gives solo freelancers a centralized workspace to manage clients, 
 The repository is organized cleanly into **3 top-level directories**:
 
 ```text
-frontend/
-  app/                 # Next.js App Router pages & thin API route bridges
-    api/               # Route handlers forwarding to @backend/controllers/*
-    dashboard/
-    clients/
-    projects/
-    tasks/
-    deliverables/
-    payments/
-    reports/
-  components/          # Reusable UI, layout, shared, and form dialog components
-  lib/utils.js         # INR currency formatting, dates, URL sanitization, CSV export
-  services/api.js      # Frontend REST API client
-  public/              # Static assets
-  next.config.mjs
-  jsconfig.json
-
-backend/
-  config/mongodb.js    # Cached Mongoose connection
-  controllers/         # REST API controllers (clients, projects, tasks, milestones, deliverables, payments, dashboard, health)
-  models/              # Mongoose schemas (Client, Project, Task, Milestone, Deliverable, Payment)
-  lib/                 # API response helpers, regex escaping, progress & financial helpers
-  validations/         # Zod validation schemas
-  scripts/seed.mjs     # MongoDB seed script (Indian freelance demo data)
-  postman/             # Exported Postman Collection & Environment
-
-docs/
-  API-TESTING-REPORT.md
-  FINAL-PROJECT-REPORT.md
+├── backend/
+│   ├── config/mongodb.js    # Cached Mongoose connection
+│   ├── controllers/         # REST API controllers
+│   ├── models/              # Mongoose schemas (Client, Project, Task, Milestone, Deliverable, Payment)
+│   ├── lib/                 # API response helpers, regex escaping, progress & financial helpers
+│   ├── validations/         # Zod validation schemas
+│   ├── scripts/seed.mjs     # MongoDB seed script (Indian freelance demo data)
+│   ├── postman/             # Exported Postman Collection & Environment
+│   ├── .env.example
+│   └── package.json
+├── frontend/
+│   ├── app/                 # Next.js App Router pages & thin API route bridges
+│   ├── components/          # Reusable UI, layout, shared, and form dialog components
+│   ├── lib/utils.js         # INR currency formatting, dates, URL sanitization, CSV export
+│   ├── services/api.js      # Frontend REST API client
+│   ├── public/              # Static assets
+│   ├── next.config.mjs
+│   ├── jsconfig.json
+│   ├── eslint.config.mjs
+│   └── package.json
+└── docs/
+    ├── API-TESTING-REPORT.md
+    └── FINAL-PROJECT-REPORT.md
 ```
 
 ---
@@ -91,15 +85,17 @@ docs/
 ### 2. Install Dependencies
 
 ```bash
-npm install
+cd backend && npm install
+cd ../frontend && npm install
 ```
 
 ### 3. Configure Environment Variables
 
-Create a `.env.local` file from `.env.example`:
+Copy `backend/.env.example` to `frontend/.env.local` (and `backend/.env.local` for seeding):
 
 ```bash
-cp .env.example .env.local
+cp backend/.env.example frontend/.env.local
+cp backend/.env.example backend/.env.local
 ```
 
 Set `MONGODB_URI`:
@@ -113,18 +109,17 @@ MONGODB_URI=mongodb://127.0.0.1:27017/freelanceflow_saas
 Populate MongoDB with 8 Indian clients, 12 projects, 24 milestones, 48 tasks, 21 deliverables, and 15 INR payments:
 
 ```bash
-npm run seed
+cd backend && npm run seed
 ```
 
 ### 5. Run the Application
 
 ```bash
 # Development mode
-npm run dev
+cd frontend && npm run dev
 
 # Production build & start
-npm run build
-npm run start
+cd frontend && npm run build && npm run start
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -151,7 +146,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 Import `backend/postman/Freelance-Management-API.postman_collection.json` directly into Postman Desktop (all requests use explicit `http://localhost:3000/api/...` URLs and collection variables so they work out of the box), or run automated tests via Newman while the server is running:
 
 ```bash
-npm run test:api
+cd backend && npm run test:api
 # or
 npx newman run backend/postman/Freelance-Management-API.postman_collection.json
 ```

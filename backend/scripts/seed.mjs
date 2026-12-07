@@ -4,8 +4,12 @@ import mongoose from "mongoose";
 
 // Load .env.local if MONGODB_URI isn't already in environment
 if (!process.env.MONGODB_URI) {
-  const envPath = path.resolve(process.cwd(), ".env.local");
-  if (fs.existsSync(envPath)) {
+  const candidates = [
+    path.resolve(process.cwd(), ".env.local"),
+    path.resolve(process.cwd(), "../frontend/.env.local"),
+  ];
+  const envPath = candidates.find((p) => fs.existsSync(p));
+  if (envPath) {
     const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
     for (const line of lines) {
       const trimmed = line.trim();
