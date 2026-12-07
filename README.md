@@ -45,44 +45,38 @@ FreelanceFlow gives solo freelancers a centralized workspace to manage clients, 
 
 ## Project Structure
 
+The repository is organized cleanly into **3 top-level directories**:
+
 ```text
-app/
-  api/
-    health/route.js
-    dashboard/route.js
-    clients/route.js & [id]/route.js
-    projects/route.js & [id]/route.js
-    tasks/route.js & [id]/route.js
-    milestones/route.js & [id]/route.js
-    deliverables/route.js & [id]/route.js
-    payments/route.js & [id]/route.js
-  dashboard/page.jsx
-  clients/page.jsx & [id]/page.jsx
-  projects/page.jsx & [id]/page.jsx
-  tasks/page.jsx
-  deliverables/page.jsx
-  payments/page.jsx
-  reports/page.jsx
-components/
-  layout/          # Persistent Sidebar, Topbar, AppShell
-  clients/         # ClientFormDialog
-  projects/        # ProjectFormDialog
-  tasks/           # TaskFormDialog, MilestoneFormDialog
-  deliverables/    # DeliverableFormDialog
-  payments/        # PaymentFormDialog
-  shared/          # PageHeader, StatusBadge, EmptyState, ErrorState, ConfirmDialog
-  ui/              # Reusable Radix + Tailwind primitives
-lib/
-  mongodb.js       # Cached Mongoose connection
-  api-helpers.js   # JSON responses, regex escaping, error handling
-  project-helpers.js # Progress recalculation, financials, cascade deletes
-  utils.js         # INR currency formatting, dates, URL sanitization, CSV export
-  validations/schemas.js
-models/            # Client, Project, Task, Milestone, Deliverable, Payment
-services/api.js    # Frontend REST API client
-scripts/seed.mjs   # MongoDB seed script (Indian freelance demo data)
-postman/           # Exported Postman Collection & Environment
-docs/              # API & Final Project Audit Reports
+frontend/
+  app/                 # Next.js App Router pages & thin API route bridges
+    api/               # Route handlers forwarding to @backend/controllers/*
+    dashboard/
+    clients/
+    projects/
+    tasks/
+    deliverables/
+    payments/
+    reports/
+  components/          # Reusable UI, layout, shared, and form dialog components
+  lib/utils.js         # INR currency formatting, dates, URL sanitization, CSV export
+  services/api.js      # Frontend REST API client
+  public/              # Static assets
+  next.config.mjs
+  jsconfig.json
+
+backend/
+  config/mongodb.js    # Cached Mongoose connection
+  controllers/         # REST API controllers (clients, projects, tasks, milestones, deliverables, payments, dashboard, health)
+  models/              # Mongoose schemas (Client, Project, Task, Milestone, Deliverable, Payment)
+  lib/                 # API response helpers, regex escaping, progress & financial helpers
+  validations/         # Zod validation schemas
+  scripts/seed.mjs     # MongoDB seed script (Indian freelance demo data)
+  postman/             # Exported Postman Collection & Environment
+
+docs/
+  API-TESTING-REPORT.md
+  FINAL-PROJECT-REPORT.md
 ```
 
 ---
@@ -154,10 +148,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Postman & Newman API Testing
 
-Import `postman/Freelance-Management-API.postman_collection.json` directly into Postman Desktop (all requests use explicit `http://localhost:3000/api/...` URLs and collection variables so they work out of the box), or run automated tests via Newman while the server is running:
+Import `backend/postman/Freelance-Management-API.postman_collection.json` directly into Postman Desktop (all requests use explicit `http://localhost:3000/api/...` URLs and collection variables so they work out of the box), or run automated tests via Newman while the server is running:
 
 ```bash
-npx newman run postman/Freelance-Management-API.postman_collection.json
+npm run test:api
+# or
+npx newman run backend/postman/Freelance-Management-API.postman_collection.json
 ```
 
 See [docs/API-TESTING-REPORT.md](docs/API-TESTING-REPORT.md) and [docs/FINAL-PROJECT-REPORT.md](docs/FINAL-PROJECT-REPORT.md) for detailed test results.
