@@ -29,6 +29,16 @@ const requiredDateSchema = z
     message: "Valid date is required",
   });
 
+export const loginSchema = z.object({
+  email: z
+    .string({ required_error: "Email address is required" })
+    .trim()
+    .toLowerCase()
+    .email("Please enter a valid email address"),
+  name: z.string().trim().max(120).optional().default(""),
+  password: z.string().max(200).optional().default(""),
+});
+
 export const clientCreateSchema = z.object({
   fullName: z
     .string({ required_error: "Full name is required" })

@@ -12,6 +12,7 @@ import {
   Users,
   CalendarClock,
   AlertTriangle,
+  LogOut,
 } from "lucide-react";
 import { api } from "@/services/api";
 import { formatDate } from "@/lib/utils";
@@ -53,7 +54,19 @@ function getBreadcrumb(pathname) {
   return crumbs;
 }
 
-export function Topbar({ onOpenMobileMenu }) {
+function getUserInitials(name = "", email = "") {
+  const source = name?.trim() || email?.split("@")[0] || "FF";
+  const parts = source.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase();
+}
+
+export function Topbar({ onOpenMobileMenu, user, onLogout, loggingOut }) {
+  const displayName = user?.name || "Aarav Studio";
+  const displayEmail = user?.email || "Workspace Administrator";
+  const initials = getUserInitials(user?.name, user?.email);
   const pathname = usePathname();
   const router = useRouter();
   const breadcrumbs = getBreadcrumb(pathname);
@@ -339,20 +352,24 @@ export function Topbar({ onOpenMobileMenu }) {
               className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-left hover:bg-slate-50 cursor-pointer"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
-                AR
+                {initials}
               </div>
-              <div className="hidden sm:block leading-tight">
-                <p className="text-xs font-semibold text-slate-900">
-                  Aarav Studio
+              <div className="hidden sm:block leading-tight max-w-[140px]">
+                <p className="text-xs font-semibold text-slate-900 truncate">
+                  {displayName}
                 </p>
-                <p className="text-[11px] text-slate-500">Freelance Pro</p>
+                <p className="text-[11px] text-slate-500 truncate">
+                  {user?.email || "Freelance Pro"}
+                </p>
               </div>
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-52">
+          <DropdownMenuContent align="end" className="w-56">
             <div className="px-2.5 py-2">
-              <p className="text-xs font-semibold text-slate-900">Aarav Studio</p>
-              <p className="text-[11px] text-slate-500">Workspace Administrator</p>
+              <p className="text-xs font-semibold text-slate-900 truncate">
+                {displayName}
+              </p>
+              <p className="text-[11px] text-slate-500 truncate">{displayEmail}</p>
             </div>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => router.push("/dashboard")}>
@@ -363,6 +380,15 @@ export function Topbar({ onOpenMobileMenu }) {
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => router.push("/payments")}>
               Payment Ledger
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={onLogout}
+              disabled={loggingOut}
+              className="text-red-600 focus:bg-red-50 focus:text-red-700"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span>{loggingOut ? "Signing out..." : "Log Out"}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

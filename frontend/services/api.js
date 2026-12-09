@@ -35,6 +35,11 @@ function toQueryString(params = {}) {
 }
 
 export const api = {
+  auth: {
+    login: (data) => request("/api/auth/login", { method: "POST", body: JSON.stringify(data) }),
+    logout: () => request("/api/auth/logout", { method: "POST" }),
+    me: () => request("/api/auth/me"),
+  },
   dashboard: {
     get: (params) => request(`/api/dashboard${toQueryString(params)}`),
   },

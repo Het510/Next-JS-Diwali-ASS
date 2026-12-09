@@ -11,6 +11,7 @@ import {
   CreditCard,
   BarChart3,
   Briefcase,
+  LogOut,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ export const NAV_ITEMS = [
   { label: "Reports", href: "/reports", icon: BarChart3 },
 ];
 
-export function Sidebar({ mobileOpen, onClose }) {
+export function Sidebar({ mobileOpen, onClose, user, onLogout, loggingOut }) {
   const pathname = usePathname();
 
   const navContent = (
@@ -96,19 +97,29 @@ export function Sidebar({ mobileOpen, onClose }) {
         })}
       </nav>
 
-      {/* Workspace Footer */}
-      <div className="border-t border-slate-800/80 p-4">
+      {/* Workspace Footer + Logout */}
+      <div className="border-t border-slate-800/80 p-4 space-y-2.5">
         <div className="rounded-lg bg-slate-800/60 p-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-200">
-              Single Freelancer Mode
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-slate-200 truncate">
+              {user?.name || "Freelance Workspace"}
             </span>
-            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
           </div>
-          <p className="mt-1 text-[11px] text-slate-400">
-            Connected to MongoDB • INR (₹)
+          <p className="mt-1 text-[11px] text-slate-400 truncate">
+            {user?.email || "Connected to MongoDB • INR (₹)"}
           </p>
         </div>
+
+        <button
+          type="button"
+          onClick={onLogout}
+          disabled={loggingOut}
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700/80 bg-slate-800/40 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-red-600/20 hover:border-red-500/40 hover:text-red-200 disabled:opacity-50 cursor-pointer"
+        >
+          <LogOut className="h-3.5 w-3.5" />
+          <span>{loggingOut ? "Signing out..." : "Log Out"}</span>
+        </button>
       </div>
     </div>
   );
