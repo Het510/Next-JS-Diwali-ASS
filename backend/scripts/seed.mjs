@@ -5,8 +5,8 @@ import mongoose from "mongoose";
 // Load .env.local if MONGODB_URI isn't already in environment
 if (!process.env.MONGODB_URI) {
   const candidates = [
-    path.resolve(process.cwd(), ".env.local"),
     path.resolve(process.cwd(), "../frontend/.env.local"),
+    path.resolve(process.cwd(), ".env.local"),
   ];
   const envPath = candidates.find((p) => fs.existsSync(p));
   if (envPath) {
