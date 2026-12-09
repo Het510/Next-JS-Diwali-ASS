@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node -e \"const fs=require('fs'),cp=require('child_process');if(!fs.existsSync('../backend/node_modules/mongoose')){cp.execSync('npm ci --omit=dev --no-audit --no-fund',{cwd:'../backend',stdio:'inherit'});}\"",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

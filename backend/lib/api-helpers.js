@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 
 export function isValidObjectId(id) {
@@ -14,7 +13,7 @@ export function jsonSuccess(data, status = 200, meta = undefined) {
   if (meta !== undefined) {
     payload.meta = meta;
   }
-  return NextResponse.json(payload, { status });
+  return Response.json(payload, { status });
 }
 
 export function jsonError(message, status = 400, details = undefined) {
@@ -22,7 +21,7 @@ export function jsonError(message, status = 400, details = undefined) {
   if (details !== undefined) {
     payload.details = details;
   }
-  return NextResponse.json(payload, { status });
+  return Response.json(payload, { status });
 }
 
 export function formatZodErrors(zodError) {
